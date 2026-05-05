@@ -1,0 +1,689 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+.rk-wrap {
+  font-family: 'Barlow', sans-serif;
+  background: #0e0f10;
+  color: #c8cdd2;
+  padding: 0 0 2rem 0;
+  min-height: 100vh;
+}
+
+.rk-header {
+  background: #111416;
+  border-bottom: 2px solid #e8922a;
+  position: relative;
+  overflow: hidden;
+}
+
+.rk-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(232,146,42,0.03) 60px, rgba(232,146,42,0.03) 61px);
+  pointer-events: none;
+}
+
+.rk-header-top {
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid #2a2d32;
+}
+
+.rk-logo-block {
+  background: #e8922a;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.rk-logo-diamond {
+  width: 28px; height: 28px;
+  background: #111416;
+  transform: rotate(45deg);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.rk-logo-inner {
+  width: 12px; height: 12px;
+  background: #e8922a;
+}
+
+.rk-logo-text {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: #111416; letter-spacing: 3px;
+  text-transform: uppercase; line-height: 1.2;
+}
+
+.rk-logo-sub {
+  font-size: 9px; font-weight: 400;
+  letter-spacing: 4px; color: rgba(17,20,22,0.7);
+}
+
+.rk-doc-id {
+  padding: 10px 20px;
+  display: flex; flex-direction: column; justify-content: center;
+  border-right: 1px solid #2a2d32;
+}
+
+.rk-doc-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: #e8922a;
+  letter-spacing: 3px; text-transform: uppercase; margin-bottom: 3px;
+}
+
+.rk-doc-value {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 16px; color: #e0e5ea; letter-spacing: 1px;
+}
+
+.rk-header-badges {
+  display: flex; align-items: center; margin-left: auto;
+}
+
+.rk-badge {
+  padding: 0 16px; height: 100%;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  border-left: 1px solid #2a2d32; min-width: 80px;
+}
+
+.rk-badge-label {
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+  color: #5a6370; margin-bottom: 4px;
+}
+
+.rk-badge-val {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px; color: #e8922a;
+}
+
+.rk-status-dot {
+  width: 6px; height: 6px; background: #4caf82;
+  border-radius: 50%; display: inline-block; margin-right: 5px;
+}
+
+.rk-header-main {
+  padding: 16px 24px 14px;
+  display: flex; align-items: flex-end; justify-content: space-between;
+}
+
+.rk-doc-type {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 10px; font-weight: 600; letter-spacing: 5px;
+  text-transform: uppercase; color: #e8922a; margin-bottom: 4px;
+}
+
+.rk-doc-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px; font-weight: 700; color: #e0e5ea;
+  letter-spacing: 1px; text-transform: uppercase; line-height: 1;
+}
+
+.rk-corner-deco {
+  width: 80px; height: 40px; position: relative; opacity: 0.4;
+}
+.rk-corner-deco::before {
+  content: ''; position: absolute; right: 0; bottom: 0;
+  width: 40px; height: 40px;
+  border-right: 2px solid #e8922a; border-bottom: 2px solid #e8922a;
+}
+.rk-corner-deco::after {
+  content: ''; position: absolute; right: 12px; bottom: 12px;
+  width: 16px; height: 16px;
+  border-right: 1px solid #e8922a; border-bottom: 1px solid #e8922a;
+}
+
+.rk-section { margin: 0 20px; }
+.rk-section + .rk-section { margin-top: 16px; }
+
+.rk-section-header {
+  display: flex; align-items: center; gap: 10px;
+  margin-bottom: 8px; padding: 8px 12px;
+  background: #151719; border-left: 3px solid #e8922a;
+}
+
+.rk-section-icon {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: #e8922a; letter-spacing: 2px;
+}
+
+.rk-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px; font-weight: 600; letter-spacing: 4px;
+  text-transform: uppercase; color: #8a9199;
+}
+
+.rk-section-line {
+  flex: 1; height: 1px;
+  background: repeating-linear-gradient(90deg, #2a2d32 0, #2a2d32 4px, transparent 4px, transparent 8px);
+}
+
+.rk-grid-3 {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: #2a2d32; border: 1px solid #2a2d32;
+}
+
+.rk-field {
+  background: #111416; padding: 10px 14px;
+}
+
+.rk-field-label {
+  font-size: 9px; font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: #4a5260; margin-bottom: 5px;
+}
+
+.rk-field-input {
+  background: transparent; border: none;
+  border-bottom: 1px solid #2a2d32;
+  color: #c8cdd2; font-family: 'Barlow', sans-serif;
+  font-size: 13px; width: 100%; padding: 3px 0; outline: none;
+  transition: border-color 0.15s;
+}
+
+.rk-field-input:focus { border-bottom-color: #e8922a; color: #e0e5ea; }
+.rk-field-input::placeholder { color: #2e3440; font-style: italic; font-size: 12px; }
+
+.rk-locais-wrap {
+  border: 1px solid #2a2d32; background: #111416;
+}
+
+.rk-local-row {
+  display: flex; align-items: center;
+  border-bottom: 1px solid #1a1d21; padding: 9px 14px; gap: 10px;
+}
+
+.rk-local-row:last-child { border-bottom: none; }
+
+.rk-local-num {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: #3a4450; letter-spacing: 1px;
+  flex-shrink: 0; min-width: 28px;
+}
+
+.rk-local-input {
+  background: transparent; border: none;
+  border-bottom: 1px solid #2a2d32; color: #c8cdd2;
+  font-family: 'Barlow', sans-serif; font-size: 13px;
+  flex: 1; padding: 3px 0; outline: none; transition: border-color 0.15s;
+}
+
+.rk-local-input:focus { border-bottom-color: #e8922a; color: #e0e5ea; }
+.rk-local-input::placeholder { color: #2e3440; font-style: italic; font-size: 12px; }
+
+.rk-local-del {
+  background: none; border: none; color: #3a4450;
+  font-family: 'Share Tech Mono', monospace; font-size: 11px;
+  cursor: pointer; padding: 0 4px; transition: color 0.15s;
+  flex-shrink: 0;
+}
+
+.rk-local-del:hover { color: #e05c5c; }
+
+.rk-add-local-btn {
+  width: 100%; padding: 8px;
+  background: #0e1012; border: none;
+  border-top: 1px dashed #2a2d32; color: #3a4450;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 2px; cursor: pointer;
+  transition: all 0.15s; text-transform: uppercase;
+}
+
+.rk-add-local-btn:hover { background: #151719; color: #e8922a; }
+
+.rk-table-wrap { border: 1px solid #2a2d32; overflow: hidden; }
+
+.rk-table {
+  width: 100%; border-collapse: collapse; table-layout: fixed;
+}
+
+.rk-table thead tr { background: #151719; }
+
+.rk-table th {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px; letter-spacing: 2px; text-transform: uppercase;
+  color: #e8922a; padding: 9px 12px; text-align: left;
+  border-bottom: 1px solid #2a2d32; font-weight: 400;
+}
+
+.rk-table th:not(:first-child) { border-left: 1px solid #1e2125; }
+
+.rk-table tbody tr { background: #111416; transition: background 0.1s; }
+.rk-table tbody tr:nth-child(even) { background: #0e1012; }
+.rk-table tbody tr:hover { background: #161a1e; }
+
+.rk-table td {
+  padding: 8px 12px; font-size: 12px; color: #a0a8b0;
+  border-bottom: 1px solid #181b1f; vertical-align: middle;
+}
+
+.rk-table td:not(:first-child) { border-left: 1px solid #1a1d21; }
+
+.rk-table td input {
+  background: transparent; border: none; color: #c0c8d0;
+  font-family: 'Barlow', sans-serif; font-size: 12px;
+  width: 100%; outline: none; padding: 0;
+}
+
+.rk-table td input:focus { color: #e8922a; }
+.rk-table td input::placeholder { color: #2e3440; }
+.lucro-pos { color: #4caf82; font-family: 'Share Tech Mono', monospace; font-size: 11px; }
+.lucro-neg { color: #e05c5c; font-family: 'Share Tech Mono', monospace; font-size: 11px; }
+.lucro-zero { color: #5a6370; font-family: 'Share Tech Mono', monospace; font-size: 11px; }
+
+.rk-add-row-btn {
+  width: 100%; padding: 8px; background: #0e1012; border: none;
+  border-top: 1px dashed #2a2d32; color: #3a4450;
+  font-family: 'Share Tech Mono', monospace; font-size: 10px;
+  letter-spacing: 2px; cursor: pointer; transition: all 0.15s; text-transform: uppercase;
+}
+
+.rk-add-row-btn:hover { background: #151719; color: #e8922a; }
+
+.rk-totals-row {
+  display: flex; border: 1px solid #2a2d32; border-top: 2px solid #e8922a;
+}
+
+.rk-total-cell {
+  flex: 1; padding: 10px 14px; background: #111416;
+  border-right: 1px solid #2a2d32;
+}
+.rk-total-cell:last-child { border-right: none; }
+
+.rk-total-label {
+  font-family: 'Share Tech Mono', monospace; font-size: 8px;
+  letter-spacing: 2px; text-transform: uppercase; color: #4a5260; margin-bottom: 4px;
+}
+
+.rk-total-value {
+  font-family: 'Share Tech Mono', monospace; font-size: 14px; color: #e0e5ea;
+}
+
+.rk-total-value.positive { color: #4caf82; }
+.rk-total-value.negative { color: #e05c5c; }
+
+.rk-footer {
+  margin: 24px 20px 0; padding: 10px 16px;
+  background: #0c0e0f; border: 1px solid #1e2125;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.rk-footer-left {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: #2e3440; letter-spacing: 2px;
+}
+
+.rk-footer-right {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px; color: #3a4450; letter-spacing: 1px;
+}
+
+.rk-print-btn {
+  display: flex; align-items: center; gap: 8px;
+  margin: 16px 20px 0; padding: 10px 20px;
+  background: #111416; border: 1px solid #e8922a;
+  color: #e8922a; font-family: 'Share Tech Mono', monospace;
+  font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  cursor: pointer; transition: all 0.15s; width: fit-content;
+}
+
+.rk-print-btn:hover { background: #e8922a; color: #111416; }
+
+.rk-print-btn-icon {
+  width: 14px; height: 14px; position: relative;
+}
+
+.rk-sep {
+  height: 1px; margin: 14px 20px;
+  background: repeating-linear-gradient(90deg, #1a1e22 0, #1a1e22 8px, transparent 8px, transparent 14px);
+}
+
+@media print {
+  body { background: white !important; }
+  .rk-wrap { background: white !important; color: #111 !important; padding: 0 !important; }
+  .rk-header { background: #f5f5f5 !important; border-bottom: 2px solid #e8922a !important; }
+  .rk-header::before { display: none; }
+  .rk-logo-block { background: #e8922a !important; }
+  .rk-logo-text, .rk-logo-sub { color: white !important; }
+  .rk-logo-inner { background: white !important; }
+  .rk-header-top { border-bottom: 1px solid #ddd !important; }
+  .rk-doc-id, .rk-badge { border-color: #ddd !important; }
+  .rk-doc-value, .rk-doc-title { color: #111 !important; }
+  .rk-doc-type { color: #e8922a !important; }
+  .rk-field { background: #fafafa !important; }
+  .rk-field-input { color: #222 !important; border-bottom-color: #ccc !important; }
+  .rk-section-header { background: #f0f0f0 !important; }
+  .rk-section-title { color: #555 !important; }
+  .rk-table thead tr { background: #f0f0f0 !important; }
+  .rk-table tbody tr { background: white !important; }
+  .rk-table tbody tr:nth-child(even) { background: #fafafa !important; }
+  .rk-table td { color: #333 !important; }
+  .rk-table td input { color: #333 !important; }
+  .rk-totals-row .rk-total-cell { background: #f5f5f5 !important; }
+  .rk-total-value { color: #111 !important; }
+  .rk-total-value.positive { color: #2a7a55 !important; }
+  .rk-total-value.negative { color: #b03030 !important; }
+  .rk-locais-wrap { background: #fafafa !important; border-color: #ddd !important; }
+  .rk-local-input { color: #222 !important; }
+  .rk-local-num { color: #888 !important; }
+  .rk-footer { background: #f5f5f5 !important; border-color: #ddd !important; }
+  .rk-footer-left, .rk-footer-right { color: #888 !important; }
+  .rk-print-btn { display: none !important; }
+  .rk-add-row-btn, .rk-add-local-btn, .rk-local-del { display: none !important; }
+  .rk-grid-3 { background: #ddd !important; }
+}
+</style>
+
+<div class="rk-wrap" id="main-wrap">
+
+  <div class="rk-header">
+    <div class="rk-header-top">
+      <div class="rk-logo-block">
+        <div class="rk-logo-diamond"><div class="rk-logo-inner"></div></div>
+        <div>
+          <div class="rk-logo-text">MANTIQUEIRA</div>
+          <div class="rk-logo-sub">LOGISTIC'S</div>
+        </div>
+      </div>
+
+      <div class="rk-doc-id">
+        <div class="rk-doc-label">Doc. Ref.</div>
+        <div class="rk-doc-value" id="display-lic-num">UASG / LIC-000</div>
+      </div>
+
+      <div class="rk-header-badges">
+        <div class="rk-badge">
+          <div class="rk-badge-label">Status</div>
+          <div class="rk-badge-val"><span class="rk-status-dot"></span>ATIVO</div>
+        </div>
+        <div class="rk-badge">
+          <div class="rk-badge-label">Data Final</div>
+          <div class="rk-badge-val" id="disp-date">--/--/----</div>
+        </div>
+        <div class="rk-badge">
+          <div class="rk-badge-label">Tipo</div>
+          <div class="rk-badge-val">ATA/RP</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="rk-header-main">
+      <div>
+        <div class="rk-doc-type">Relatório de Licitação</div>
+        <div class="rk-doc-title">Registro de Preços</div>
+      </div>
+      <div class="rk-corner-deco"></div>
+    </div>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <div class="rk-section">
+    <div class="rk-section-header">
+      <div class="rk-section-icon">§ 01</div>
+      <div class="rk-section-title">Identificação do Processo</div>
+      <div class="rk-section-line"></div>
+    </div>
+
+    <div class="rk-grid-3">
+      <div class="rk-field">
+        <div class="rk-field-label">UASG</div>
+        <input class="rk-field-input" id="uasg" placeholder="Ex: 153000" oninput="updateDocRef()">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Número da Licitação</div>
+        <input class="rk-field-input" id="licnum" placeholder="Ex: PE 001/2025" oninput="updateDocRef()">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Modalidade</div>
+        <input class="rk-field-input" placeholder="Ex: Pregão Eletrônico">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Órgão / Entidade</div>
+        <input class="rk-field-input" placeholder="Nome do órgão contratante">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Unidade</div>
+        <input class="rk-field-input" placeholder="Ex: MEC — Ministério da Educação">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Data Final da Licitação</div>
+        <input class="rk-field-input" type="date" id="datafinal" oninput="updateDate()">
+      </div>
+    </div>
+  </div>
+
+  <div class="rk-sep"></div>
+
+  <div class="rk-section">
+    <div class="rk-section-header">
+      <div class="rk-section-icon">§ 02</div>
+      <div class="rk-section-title">Logística e Prazos</div>
+      <div class="rk-section-line"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#2a2d32;border:1px solid #2a2d32;margin-bottom:1px;">
+      <div class="rk-field">
+        <div class="rk-field-label">Vigência da Ata</div>
+        <input class="rk-field-input" placeholder="Ex: 12 meses — 01/01/2025 a 31/12/2025">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Prazo de Entrega</div>
+        <input class="rk-field-input" placeholder="Ex: 15 dias corridos após emissão da OS">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Prazo de Garantia</div>
+        <input class="rk-field-input" placeholder="Ex: 12 meses após recebimento definitivo">
+      </div>
+      <div class="rk-field">
+        <div class="rk-field-label">Observações Operacionais</div>
+        <input class="rk-field-input" placeholder="Condições especiais, restrições ou notas adicionais">
+      </div>
+    </div>
+
+    <div style="margin-top:8px;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;padding:6px 12px;background:#151719;border-left:3px solid #4a5260;">
+        <div style="font-family:'Share Tech Mono',monospace;font-size:9px;color:#8a9199;letter-spacing:2px;">LOCAIS DE ENTREGA</div>
+        <div style="flex:1;height:1px;background:repeating-linear-gradient(90deg,#2a2d32 0,#2a2d32 4px,transparent 4px,transparent 8px);"></div>
+      </div>
+      <div class="rk-locais-wrap">
+        <div id="locais-body"></div>
+        <button class="rk-add-local-btn" onclick="addLocal()">+ ADICIONAR LOCAL</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="rk-sep"></div>
+
+  <div class="rk-section">
+    <div class="rk-section-header">
+      <div class="rk-section-icon">§ 03</div>
+      <div class="rk-section-title">Planilha de Itens</div>
+      <div class="rk-section-line"></div>
+    </div>
+
+    <div class="rk-table-wrap">
+      <table class="rk-table">
+        <colgroup>
+          <col style="width:6%">
+          <col style="width:30%">
+          <col style="width:11%">
+          <col style="width:13%">
+          <col style="width:13%">
+          <col style="width:14%">
+          <col style="width:13%">
+        </colgroup>
+        <thead>
+          <tr>
+            <th>Lote</th>
+            <th>Descrição do Item</th>
+            <th>Qtd.</th>
+            <th>Custo Unit.</th>
+            <th>Preço Unit. Ganho</th>
+            <th>Receita Total</th>
+            <th>Lucro (R$)</th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+      <button class="rk-add-row-btn" onclick="addRow()">+ ADICIONAR ITEM</button>
+    </div>
+
+    <div class="rk-totals-row" style="margin-top:1px">
+      <div class="rk-total-cell">
+        <div class="rk-total-label">Total Itens</div>
+        <div class="rk-total-value" id="tot-itens">0</div>
+      </div>
+      <div class="rk-total-cell">
+        <div class="rk-total-label">Custo Total</div>
+        <div class="rk-total-value" id="tot-custo">R$ 0,00</div>
+      </div>
+      <div class="rk-total-cell">
+        <div class="rk-total-label">Receita Total</div>
+        <div class="rk-total-value" id="tot-receita">R$ 0,00</div>
+      </div>
+      <div class="rk-total-cell">
+        <div class="rk-total-label">Lucro Total</div>
+        <div class="rk-total-value" id="tot-lucro">R$ 0,00</div>
+      </div>
+      <div class="rk-total-cell">
+        <div class="rk-total-label">Margem</div>
+        <div class="rk-total-value" id="tot-margem">0,0%</div>
+      </div>
+    </div>
+  </div>
+
+  <button class="rk-print-btn" onclick="window.print()">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="4" width="12" height="7" rx="1" stroke="currentColor" stroke-width="1.2" fill="none"/>
+      <path d="M3 4V2h8v2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+      <rect x="3" y="7" width="8" height="3" rx="0.5" stroke="currentColor" stroke-width="1" fill="none"/>
+      <circle cx="11" cy="6" r="0.8" fill="currentColor"/>
+    </svg>
+    IMPRIMIR RELATÓRIO
+  </button>
+
+  <div class="rk-footer">
+    <div class="rk-footer-left">MANTIQUEIRA LOGISTIC'S — RELATÓRIO OPERACIONAL — CONFIDENCIAL</div>
+    <div class="rk-footer-right" id="footer-ts">GERADO EM --/--/----</div>
+  </div>
+
+</div>
+
+<script>
+let rowCount = 0;
+let localCount = 0;
+
+function fmtBRL(v) {
+  return 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+}
+
+function parseBRL(s) {
+  if (!s) return 0;
+  return parseFloat(s.replace(/\./g,'').replace(',','.')) || 0;
+}
+
+function addLocal() {
+  localCount++;
+  const body = document.getElementById('locais-body');
+  const div = document.createElement('div');
+  div.className = 'rk-local-row';
+  div.id = 'local-row-' + localCount;
+  div.innerHTML = `
+    <span class="rk-local-num">LOC-${String(localCount).padStart(2,'0')}</span>
+    <input class="rk-local-input" placeholder="Ex: Almoxarifado Central — Brasília/DF">
+    <button class="rk-local-del" onclick="removeLocal(${localCount})" title="Remover">✕</button>
+  `;
+  body.appendChild(div);
+}
+
+function removeLocal(id) {
+  const el = document.getElementById('local-row-' + id);
+  if (el) el.remove();
+}
+
+function addRow() {
+  rowCount++;
+  const tbody = document.getElementById('table-body');
+  const tr = document.createElement('tr');
+  tr.id = 'row-' + rowCount;
+  tr.innerHTML = `
+    <td><input placeholder="${rowCount}" id="lote${rowCount}"></td>
+    <td><input placeholder="Descrição do item" id="desc${rowCount}"></td>
+    <td><input placeholder="0" type="number" min="0" step="1" id="qty${rowCount}" oninput="calc(${rowCount})"></td>
+    <td><input placeholder="0,00" id="custo${rowCount}" oninput="calc(${rowCount})"></td>
+    <td><input placeholder="0,00" id="ganho${rowCount}" oninput="calc(${rowCount})"></td>
+    <td class="lucro-zero" id="receita${rowCount}">R$ 0,00</td>
+    <td class="lucro-zero" id="lucro${rowCount}">R$ 0,00</td>
+  `;
+  tbody.appendChild(tr);
+  calcTotals();
+}
+
+function calc(row) {
+  const qty = parseFloat(document.getElementById('qty'+row).value) || 0;
+  const custo = parseBRL(document.getElementById('custo'+row).value);
+  const ganho = parseBRL(document.getElementById('ganho'+row).value);
+  const receita = qty * ganho;
+  const lucroTotal = qty * (ganho - custo);
+
+  const rCell = document.getElementById('receita'+row);
+  const lCell = document.getElementById('lucro'+row);
+  rCell.textContent = fmtBRL(receita);
+  lCell.textContent = fmtBRL(lucroTotal);
+  lCell.className = lucroTotal > 0 ? 'lucro-pos' : lucroTotal < 0 ? 'lucro-neg' : 'lucro-zero';
+  calcTotals();
+}
+
+function calcTotals() {
+  let totCusto = 0, totReceita = 0, totLucro = 0;
+  for (let i = 1; i <= rowCount; i++) {
+    if (!document.getElementById('qty'+i)) continue;
+    const qty = parseFloat(document.getElementById('qty'+i).value) || 0;
+    const custo = parseBRL(document.getElementById('custo'+i).value);
+    const ganho = parseBRL(document.getElementById('ganho'+i).value);
+    totCusto += qty * custo;
+    totReceita += qty * ganho;
+    totLucro += qty * (ganho - custo);
+  }
+  document.getElementById('tot-itens').textContent = rowCount;
+  document.getElementById('tot-custo').textContent = fmtBRL(totCusto);
+  document.getElementById('tot-receita').textContent = fmtBRL(totReceita);
+  const lEl = document.getElementById('tot-lucro');
+  lEl.textContent = fmtBRL(totLucro);
+  lEl.className = 'rk-total-value' + (totLucro > 0 ? ' positive' : totLucro < 0 ? ' negative' : '');
+  const margem = totReceita > 0 ? (totLucro / totReceita * 100) : 0;
+  document.getElementById('tot-margem').textContent = margem.toFixed(1).replace('.',',') + '%';
+}
+
+function updateDocRef() {
+  const u = document.getElementById('uasg').value || 'UASG';
+  const l = document.getElementById('licnum').value || 'LIC-000';
+  document.getElementById('display-lic-num').textContent = u.substring(0,10).toUpperCase() + ' / ' + l.substring(0,14).toUpperCase();
+}
+
+function updateDate() {
+  const d = document.getElementById('datafinal').value;
+  if (d) {
+    const [y,m,dd] = d.split('-');
+    document.getElementById('disp-date').textContent = dd+'/'+m+'/'+y;
+  }
+}
+
+function initFooter() {
+  const now = new Date();
+  const s = String(now.getDate()).padStart(2,'0') + '/' + String(now.getMonth()+1).padStart(2,'0') + '/' + now.getFullYear();
+  document.getElementById('footer-ts').textContent = 'GERADO EM ' + s;
+}
+
+initFooter();
+addLocal();
+addRow();
+addRow();
+</script>
